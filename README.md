@@ -88,9 +88,9 @@ Data structures used: classes, dictionaires, sets, dictionaries of dictionaires 
 
 - Bibiana worked on data.io.py and worked on the retrospective report 
 
-- Alejandro managed evaluate.py and wrote the UX test report 
+- Alejandro managed evaluate.py  
 
-- Alexander created the repository worked on algorithm.py and app.py and filmed UX test 1 and UX test 2 as well as wrote the README.md and organized the final submission
+- Alexander created the repository worked on algorithm.py and app.py and filmed UX test 1 and UX test 2 as well as wrote the README.md and organized the final submission and wrote the UX test report 
 
 - Hugo created a first version of the cohort sampler excel file 
 
