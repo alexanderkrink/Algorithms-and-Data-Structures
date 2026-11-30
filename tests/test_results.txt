@@ -1,0 +1,41 @@
+PASS | normal | cohort_sample.csv has no validation errors | expected: [] | actual: []
+PASS | normal | 300 students are read | expected: 300 | actual: 300
+PASS | normal | the 5 shared courses are found, largest first | expected: ['MICRO', 'MATH', 'ACC', 'STAT', 'WRIT'] | actual: ['MICRO', 'MATH', 'ACC', 'STAT', 'WRIT']
+PASS | normal | no section has more than 25 students | expected: 0 | actual: 0
+PASS | normal | no student is placed at one of their busy slots | expected: 0 | actual: 0
+PASS | normal | no student has two CampusMix classes at the same time | expected: 0 | actual: 0
+PASS | normal | every student of a shared course is placed once or unplaced with a reason | expected: 0 | actual: 0
+PASS | normal | semester 1: seats filled | expected: 877 | actual: 877
+PASS | normal | semester 1: seats not placed | expected: 0 | actual: 0
+PASS | normal | friend islands before CampusMix (one per home group) | expected: 10 | actual: 10
+PASS | normal | friend islands after CampusMix | expected: 1 | actual: 1
+PASS | normal | semester 1: CampusMix avg % new classmates | expected: 85.5 | actual: 85.5
+PASS | normal | student search: S0045 has a row for each of their 3 shared courses | expected: ['MICRO', 'STAT', 'WRIT'] | actual: ['MICRO', 'STAT', 'WRIT']
+PASS | normal | weekly timetable of S0045: 5 rows, 6 busy cells, 3 class cells | expected: (5, 6, 3) | actual: (5, 6, 3)
+PASS | normal | semester 2: the downloaded pair history is read without errors | expected: [] | actual: []
+PASS | normal | semester 2: CampusMix gives more new classmates than random mixing | expected: True | actual: True
+      (semester 2 avg % new classmates: CampusMix 75.1, random 62.6, fixed home groups 0.0)
+PASS | boundary | max size equal to the course size gives 1 full section | expected: (1, 4) | actual: (1, 4)
+PASS | boundary | one student more than max size gives 2 sections | expected: 2 | actual: 2
+PASS | boundary | student free in only one slot: the section is put at that slot (TUE-13) | expected: ('TUE-13', 3) | actual: ('TUE-13', 3)
+PASS | boundary | student free in only one slot without a section there is unplaced with a reason | expected: [('S1', 'Busy at every section time slot')] | actual: [('S1', 'Busy at every section time slot')]
+PASS | boundary | a course of exactly 2 degrees is shared, a course of 1 degree is not | expected: ['TWO'] | actual: ['TWO']
+PASS | boundary | max size 2 for 60 students needs 30 sections: only 25 are made, 10 seats unplaced | expected: (25, 50, 10, {'All sections that fit the timetable are full'}) | actual: (25, 50, 10, {'All sections that fit the timetable are full'})
+PASS | boundary | swap rounds = 0: no swap is made and every student is placed | expected: (0, 10) | actual: (0, 10)
+PASS | boundary | a group of one student has 0.0 % new classmates (no division by zero) | expected: 0.0 | actual: 0.0
+PASS | boundary | pair history round trip (history_to_csv -> parse_history) keeps all pairs | expected: ([('S1', 'S2', 2), ('S1', 'S3', 1)], []) | actual: ([('S1', 'S2', 2), ('S1', 'S3', 1)], [])
+PASS | invalid | missing column busy_slots is reported | expected: (1, True) | actual: (1, True)
+PASS | invalid | header but no students | expected: ['The file has a header but no students.'] | actual: ['The file has a header but no students.']
+PASS | invalid | empty file reports the missing columns | expected: 5 | actual: 5
+PASS | invalid | duplicate student ID is reported on line 3 | expected: (1, True) | actual: (1, True)
+PASS | invalid | empty degree and empty courses are reported | expected: ['Line 2: degree is empty.', 'Line 3: courses is empty.'] | actual: ['Line 2: degree is empty.', 'Line 3: courses is empty.']
+PASS | invalid | wrong time slot format 'Monday 9am' is reported | expected: (1, True) | actual: (1, True)
+PASS | invalid | semicolon-separated file still works | expected: ([], {'MON-09', 'TUE-11'}, ['ACC', 'MICRO']) | actual: ([], {'MON-09', 'TUE-11'}, ['ACC', 'MICRO'])
+PASS | invalid | class_of_2028_broken.csv: duplicate ID and 'Monday 9am' are found | expected: 2 | actual: 2
+PASS | invalid | a file that is not UTF-8 (cp1252 text) is not decoded | expected: None | actual: None
+PASS | invalid | an Excel file renamed to .csv is not decoded | expected: None | actual: None
+PASS | invalid | pair history: text count, same student twice and count 0 are invalid lines | expected: (3, [('S1', 'S4', 1)]) | actual: (3, [('S1', 'S4', 1)])
+PASS | invalid | pair history without times_together column | expected: ["Pair history file is missing column 'times_together'."] | actual: ["Pair history file is missing column 'times_together'."]
+PASS | invalid | pair history IDs that are not in the cohort are found | expected: ['S999'] | actual: ['S999']
+PASS | invalid | a value with a comma stays one value in the downloaded CSV | expected: ['BBA, Hons', 'LAW'] | actual: ['BBA, Hons', 'LAW']
+39 passed, 0 failed, 39 tests in total
