@@ -8,7 +8,7 @@ ALL_SLOTS = [day + "-" + hour for day in DAYS for hour in HOURS]
 
 class Student: # this is the blueprint for ONE stydent in the CampusMix
     def __init__(self, student_id, degree, home_group, busy_slots, courses):
-        self.student_id = student_id      # has the student ID "123456"
+        self.student_id = student_id      # has the student ID S0001
         self.degree = degree              # the career he/she is studying "BBA"
         self.home_group = home_group      # save their original fixed group, ej. "BBA-1"
         self.busy_slots = busy_slots      # slots where students cannot attend because he or she is bussy
