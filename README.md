@@ -124,7 +124,7 @@ All the data is created by us and synthetic. The data generator is to be found i
 
 - Alejandro wrote the Summary and Project Overview part of the Final Report 
 
-- Alexander - worked on the incorporation of the Feedback from the UX tests into the code directory - fixed minor bugs and errors as well as validated and generated the python test file and verified and cleaned the  Code Directory for submission 
+- Alexander - worked on the incorporation of the Feedback from the UX tests into the code directory and errors fixes as well as validated and generated the python test file and verified and cleaned the  Code Directory for submission. He organized the workflows and structure for the final submission. 
 
 - Hugo - Report UX Validation & Conclusions part 
 
