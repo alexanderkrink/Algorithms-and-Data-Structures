@@ -15,6 +15,7 @@ How it works in short:
 Data structures used: classes, dictionaires, sets, dictionaries of dictionaires for the pair history, heap and dequeue method 
 
 ## Directory Structure 
+```
 CampusMix/
 ├── submission_3               are all files from the third submission in their original form  
 ├── README.md                  
@@ -32,6 +33,7 @@ CampusMix/
     ├── __init__.py            makes the tests folder runnable with python 
     ├── run_tests.py           39 automatic tests (normal, boundary and invalid inputs)
     └── test_results.txt       the saved output of the last test run
+```
 
 ## Requirements 
 - Python 3.11 or newer 
