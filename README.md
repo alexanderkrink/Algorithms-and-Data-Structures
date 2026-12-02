@@ -18,6 +18,7 @@ Data structures used: classes, dictionaires, sets, dictionaries of dictionaires 
 ```
 CampusMix/
 ├── submission_3               are all files from the third submission in their original form  
+├── FINAL REPORT SUBMISSION    contains the PDF of the final written report
 ├── README.md                  
 ├── requirements.txt           
 ├── app.py                     is the interface from streamlit 
